@@ -1,6 +1,8 @@
 from langchain_chroma import Chroma
 from langchain_openai import OpenAIEmbeddings
 from dotenv import load_dotenv
+from langchain_openai import ChatOpenAI
+from langchain_core.messages import HumanMessage, SystemMessage
 
 load_dotenv()
 
@@ -33,9 +35,9 @@ relevant_docs = retriever.invoke(query)
 print(f"User Query: {query}")
 # Display results
 print("--- Context ---")
+
 for i, doc in enumerate(relevant_docs, 1):
     print(f"Document {i}:\n{doc.page_content}\n")
-
 
 # Synthetic Questions: 
 
